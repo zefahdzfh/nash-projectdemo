@@ -35,7 +35,7 @@
 
     <div class="print-header text-center">
         <h1 class="text-2xl font-bold uppercase">Laporan Aktivitas Sekolah</h1>
-        <p class="text-sm">Dicetak otomatis oleh Sistem Informasi Terintegrasi</p>
+        <p class="text-sm">Dicetak otomatis oleh Annash Student System</p>
     </div>
 
     <div id="toast" class="fixed top-6 right-6 z-50 transform translate-x-full transition-all duration-300 no-print">
@@ -68,7 +68,7 @@
             <div class="space-y-3">
                 <button onclick="handleLogin('student')" class="w-full p-4 border rounded-xl hover:bg-blue-50 hover:border-blue-500 transition flex items-center gap-4 group">
                     <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition"><i class="fas fa-user-graduate"></i></div>
-                    <div class="text-left"><h3 class="font-bold text-slate-700">Siswa (Aldi)</h3><p class="text-xs text-slate-400">Pinjam buku & Izin lengkap</p></div>
+                    <div class="text-left"><h3 class="font-bold text-slate-700">Siswa (Aldi)</h3><p class="text-xs text-slate-400">Pinjam buku, Izin & Tes Minat</p></div>
                 </button>
                 <button onclick="handleLogin('teacher')" class="w-full p-4 border rounded-xl hover:bg-emerald-50 hover:border-emerald-500 transition flex items-center gap-4 group">
                     <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition"><i class="fas fa-chalkboard-teacher"></i></div>
@@ -83,21 +83,24 @@
     </div>
 
     <div id="page-student" class="hidden max-w-xl mx-auto p-6 fade-in">
-        <div id="student-menu" class="grid grid-cols-2 gap-4 mb-8">
-            <div onclick="toggleStudent('book')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition cursor-pointer text-center group">
-                <div class="w-14 h-14 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl group-hover:bg-blue-500 group-hover:text-white transition"><i class="fas fa-book"></i></div>
-                <h3 class="font-bold text-slate-700">Pinjam Buku</h3>
+        <div id="student-menu" class="grid grid-cols-3 gap-4 mb-8">
+            <div onclick="toggleStudent('book')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition cursor-pointer text-center group">
+                <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-blue-500 group-hover:text-white transition"><i class="fas fa-book"></i></div>
+                <h3 class="font-bold text-sm text-slate-700">Pinjam Buku</h3>
             </div>
-            <div onclick="toggleStudent('leave')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition cursor-pointer text-center group">
-                <div class="w-14 h-14 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl group-hover:bg-rose-500 group-hover:text-white transition"><i class="fas fa-file-medical"></i></div>
-                <h3 class="font-bold text-slate-700">Form Izin</h3>
+            <div onclick="toggleStudent('leave')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition cursor-pointer text-center group">
+                <div class="w-12 h-12 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-rose-500 group-hover:text-white transition"><i class="fas fa-file-medical"></i></div>
+                <h3 class="font-bold text-sm text-slate-700">Form Izin</h3>
+            </div>
+            <div onclick="toggleStudent('quiz')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition cursor-pointer text-center group">
+                <div class="w-12 h-12 bg-purple-50 text-purple-500 rounded-full flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-purple-500 group-hover:text-white transition"><i class="fas fa-brain"></i></div>
+                <h3 class="font-bold text-sm text-slate-700">Tes Minat AI</h3>
             </div>
         </div>
 
         <div id="student-home-history">
             <h3 class="font-bold text-slate-700 mb-3 flex items-center gap-2"><i class="fas fa-history text-slate-400"></i> Riwayat Pengajuan Saya</h3>
-            <div id="student-history-list" class="space-y-3">
-                </div>
+            <div id="student-history-list" class="space-y-3"></div>
         </div>
 
         <div id="section-book" class="hidden">
@@ -110,7 +113,6 @@
             <button onclick="resetStudent()" class="mb-4 text-sm font-bold text-slate-500 hover:text-blue-600"><i class="fas fa-arrow-left mr-2"></i>Kembali</button>
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                 <h2 class="text-xl font-bold mb-4 text-rose-600">Form Izin / Sakit</h2>
-                
                 <div class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-500 mb-1">Tanggal</label>
@@ -132,11 +134,87 @@
                 </div>
             </div>
         </div>
+
+        <div id="section-quiz" class="hidden">
+            <button onclick="resetStudent()" class="mb-4 text-sm font-bold text-slate-500 hover:text-blue-600"><i class="fas fa-arrow-left mr-2"></i>Kembali</button>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fas fa-robot text-purple-500 text-2xl"></i>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">AI Career Match</h2>
+                        <p class="text-xs text-slate-400">Jawab pertanyaan untuk analisa jurusan.</p>
+                    </div>
+                </div>
+
+                <div id="quiz-start">
+                    <p class="text-sm text-slate-600 mb-4">AI akan menganalisa kepribadian kamu melalui 5 pertanyaan singkat untuk menentukan jurusan kuliah yang cocok.</p>
+                    <button onclick="startQuiz()" class="w-full bg-purple-600 text-white py-3 rounded-xl font-bold hover:bg-purple-700 transition">MULAI TES</button>
+                </div>
+
+                <div id="quiz-question" class="hidden">
+                    <div class="mb-4">
+                        <span class="text-xs font-bold text-purple-500 uppercase tracking-widest">Pertanyaan <span id="q-number">1</span>/5</span>
+                        <h3 class="text-lg font-bold text-slate-800 mt-2" id="q-text">Pertanyaan disini...</h3>
+                    </div>
+                    <div class="space-y-3" id="q-options">
+                        </div>
+                </div>
+
+                <div id="quiz-loading" class="hidden text-center py-8">
+                    <i class="fas fa-spinner fa-spin text-4xl text-purple-500 mb-4"></i>
+                    <h3 class="font-bold text-slate-800">Gemini AI sedang menganalisa...</h3>
+                    <p class="text-xs text-slate-400">Mencocokkan pola jawaban dengan data universitas.</p>
+                </div>
+
+                <div id="quiz-result" class="hidden">
+                    <h3 class="text-center font-bold text-lg mb-4 text-slate-700">Hasil Analisa AI</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>Teknologi / Komputer</span>
+                                <span id="res-tech">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div id="bar-tech" class="bg-blue-500 h-2.5 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>Seni / Desain (DKV)</span>
+                                <span id="res-art">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div id="bar-art" class="bg-pink-500 h-2.5 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span>Ekonomi / Bisnis</span>
+                                <span id="res-biz">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div id="bar-biz" class="bg-amber-500 h-2.5 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-purple-50 border border-purple-100 rounded-xl">
+                        <h4 class="font-bold text-purple-700 text-sm mb-1"><i class="fas fa-lightbulb mr-1"></i> Rekomendasi:</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" id="res-text">Berdasarkan analisa, kamu sangat cocok masuk jurusan Teknik Informatika.</p>
+                    </div>
+
+                    <button onclick="resetStudent()" class="mt-4 w-full border border-slate-300 text-slate-600 py-3 rounded-xl font-bold hover:bg-slate-50">Selesai</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div id="page-teacher" class="hidden max-w-6xl mx-auto p-6 fade-in">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
             <div class="lg:col-span-1 space-y-6">
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                     <h3 class="font-bold mb-4 flex justify-between items-center">
@@ -144,7 +222,6 @@
                     </h3>
                     <div id="teacher-inbox" class="space-y-3 max-h-[400px] overflow-y-auto pr-1"></div>
                 </div>
-
                 <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
                     <h3 class="font-bold text-sm text-slate-500 mb-3 uppercase tracking-wider">Riwayat Approval Anda</h3>
                     <div id="teacher-history" class="space-y-2 text-sm text-slate-600 max-h-[300px] overflow-y-auto">
@@ -152,7 +229,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="lg:col-span-2">
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-full">
                     <h3 class="font-bold mb-4 text-xl"><i class="fas fa-calendar-alt text-blue-500 mr-2"></i>Kalender Kelas (Januari 2026)</h3>
@@ -211,8 +287,7 @@
     </div>
 
     <script>
-        // === GLOBAL VARIABLE (DATABASE SEMENTARA) ===
-        // Data tersimpan di sini selama browser tidak di-refresh total
+        // === DATABASE & STATE ===
         const db = {
             transactions: [
                 { id: 1, type: 'book', name: 'Aldi', category: 'Buku', note: 'Pinjam Algoritma Dasar', date: '2026-01-10', status: 'Approved', timestamp: '08:00' },
@@ -226,6 +301,52 @@
         };
         let currentUser = null;
         let charts = {};
+
+        // === QUIZ LOGIC VARIABLES ===
+        const quizQuestions = [
+            {
+                q: "Apa kegiatan favoritmu di waktu luang?",
+                a: [
+                    { text: "Ngulik komputer / Main Game", type: "tech" },
+                    { text: "Gambar / Desain / Musik", type: "art" },
+                    { text: "Jualan / Organisasi OSIS", type: "biz" }
+                ]
+            },
+            {
+                q: "Pelajaran apa yang paling kamu suka?",
+                a: [
+                    { text: "Matematika / Fisika", type: "tech" },
+                    { text: "Seni Budaya", type: "art" },
+                    { text: "IPS / Ekonomi", type: "biz" }
+                ]
+            },
+            {
+                q: "Jika ada masalah, bagaimana caramu menyelesaikannya?",
+                a: [
+                    { text: "Cari logika dan solusinya", type: "tech" },
+                    { text: "Bikin poster / visualisasi", type: "art" },
+                    { text: "Diskusi dan negosiasi", type: "biz" }
+                ]
+            },
+            {
+                q: "Lingkungan kerja impianmu seperti apa?",
+                a: [
+                    { text: "Depan layar monitor canggih", type: "tech" },
+                    { text: "Studio seni yang bebas", type: "art" },
+                    { text: "Kantor rapi dan meeting room", type: "biz" }
+                ]
+            },
+            {
+                q: "Siapa tokoh yang kamu kagumi?",
+                a: [
+                    { text: "Bill Gates / Programmer", type: "tech" },
+                    { text: "Raditya Dika / Desainer", type: "art" },
+                    { text: "Chairul Tanjung / Pengusaha", type: "biz" }
+                ]
+            }
+        ];
+        let quizIndex = 0;
+        let quizScores = { tech: 0, art: 0, biz: 0 };
 
         // === CORE FUNCTIONS ===
         function showToast(msg) {
@@ -258,14 +379,11 @@
         }
 
         function logout() { 
-            // LOGOUT TANPA RESET DATA DB
             currentUser = null;
             document.getElementById('user-display').classList.add('hidden');
-            
             document.getElementById('page-student').classList.add('hidden');
             document.getElementById('page-teacher').classList.add('hidden');
             document.getElementById('page-admin').classList.add('hidden');
-            
             document.getElementById('page-login').classList.remove('hidden');
         }
 
@@ -273,21 +391,112 @@
         function toggleStudent(view) {
             document.getElementById('student-menu').classList.add('hidden');
             document.getElementById('student-home-history').classList.add('hidden');
+            
+            // Hide all sections first
+            document.getElementById('section-book').classList.add('hidden');
+            document.getElementById('section-leave').classList.add('hidden');
+            document.getElementById('section-quiz').classList.add('hidden');
+
             if(view === 'book') {
                 document.getElementById('section-book').classList.remove('hidden');
                 renderBookList();
-            } else {
+            } else if (view === 'leave') {
                 document.getElementById('section-leave').classList.remove('hidden');
+            } else if (view === 'quiz') {
+                document.getElementById('section-quiz').classList.remove('hidden');
+                // Reset Quiz State UI
+                document.getElementById('quiz-start').classList.remove('hidden');
+                document.getElementById('quiz-question').classList.add('hidden');
+                document.getElementById('quiz-result').classList.add('hidden');
+                document.getElementById('quiz-loading').classList.add('hidden');
             }
         }
 
         function resetStudent() {
             document.getElementById('section-book').classList.add('hidden');
             document.getElementById('section-leave').classList.add('hidden');
+            document.getElementById('section-quiz').classList.add('hidden');
             document.getElementById('student-menu').classList.remove('hidden');
             document.getElementById('student-home-history').classList.remove('hidden');
             renderStudentHistory();
         }
+
+        // --- QUIZ LOGIC FUNCTIONS ---
+        function startQuiz() {
+            quizIndex = 0;
+            quizScores = { tech: 0, art: 0, biz: 0 };
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-question').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[quizIndex];
+            document.getElementById('q-number').innerText = quizIndex + 1;
+            document.getElementById('q-text').innerText = q.q;
+            
+            const optionsDiv = document.getElementById('q-options');
+            optionsDiv.innerHTML = '';
+
+            q.a.forEach(opt => {
+                optionsDiv.innerHTML += `
+                    <button onclick="answerQuiz('${opt.type}')" class="w-full text-left p-3 border rounded-lg hover:bg-purple-50 hover:border-purple-500 transition text-sm text-slate-600 font-semibold">
+                        ${opt.text}
+                    </button>
+                `;
+            });
+        }
+
+        function answerQuiz(type) {
+            quizScores[type]++;
+            quizIndex++;
+            
+            if(quizIndex < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-question').classList.add('hidden');
+            document.getElementById('quiz-loading').classList.remove('hidden');
+
+            // SIMULASI AI LOADING (2 DETIK)
+            setTimeout(() => {
+                document.getElementById('quiz-loading').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+
+                // Calculate Percentages
+                const total = 5;
+                const techPct = (quizScores.tech / total) * 100;
+                const artPct = (quizScores.art / total) * 100;
+                const bizPct = (quizScores.biz / total) * 100;
+
+                // Update UI Bars
+                document.getElementById('res-tech').innerText = techPct + '%';
+                document.getElementById('bar-tech').style.width = techPct + '%';
+                
+                document.getElementById('res-art').innerText = artPct + '%';
+                document.getElementById('bar-art').style.width = artPct + '%';
+
+                document.getElementById('res-biz').innerText = bizPct + '%';
+                document.getElementById('bar-biz').style.width = bizPct + '%';
+
+                // Update Recommendation Text
+                const textEl = document.getElementById('res-text');
+                if(techPct >= Math.max(artPct, bizPct)) {
+                    textEl.innerHTML = "Berdasarkan analisa jawabanmu, kamu memiliki pola pikir logis dan analitis. Jurusan yang sangat direkomendasikan adalah <strong>Teknik Informatika, Sistem Informasi, atau Ilmu Komputer.</strong>";
+                } else if (artPct >= Math.max(techPct, bizPct)) {
+                    textEl.innerHTML = "Kamu memiliki jiwa kreatif dan visual yang kuat. Jurusan yang cocok untukmu adalah <strong>DKV (Desain Komunikasi Visual), Seni Rupa, atau Arsitektur.</strong>";
+                } else {
+                    textEl.innerHTML = "Kamu berbakat dalam organisasi dan strategi. Jurusan terbaik untukmu adalah <strong>Manajemen, Bisnis, atau Ilmu Komunikasi.</strong>";
+                }
+
+            }, 2000);
+        }
+
+        // --- END QUIZ LOGIC ---
 
         function renderBookList() {
             const el = document.getElementById('book-list');
@@ -471,7 +680,6 @@
             window.print();
         }
 
-        // Init Date
         document.getElementById('input-date').value = '2026-01-15';
     </script>
 </body>
