@@ -38,7 +38,7 @@
         <p class="text-sm">Dicetak otomatis oleh Sistem Informasi Terintegrasi</p>
     </div>
 
-    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-x-full transition-all duration-300 no-print">
+    <div id="toast" class="fixed top-6 right-0 z-50 transform translate-x-full transition-all duration-300 no-print">
         <div class="bg-slate-900 text-white px-5 py-3 rounded-lg shadow-xl flex items-center gap-3">
             <i class="fas fa-bell text-yellow-400"></i>
             <span id="toast-msg" class="text-sm font-semibold">Notification</span>
@@ -163,7 +163,7 @@
 
                 <div id="quiz-loading" class="hidden text-center py-8">
                     <i class="fas fa-spinner fa-spin text-4xl text-purple-500 mb-4"></i>
-                    <h3 class="font-bold text-slate-800">Gemini AI sedang menganalisa...</h3>
+                    <h3 class="font-bold text-slate-800">AI sedang menganalisa...</h3>
                     <p class="text-xs text-slate-400">Mencocokkan pola jawaban dengan data universitas.</p>
                 </div>
 
@@ -296,7 +296,7 @@
             books: [
                 { id: 101, title: 'Bisnis Digital', stock: 1, total: 1 },
                 { id: 102, title: 'Web Programming', stock: 5, total: 5 },
-                { id: 103, title: 'UI/UX Design', stock: 3, total: 3 }
+                { id: 103, title: 'Fisika for Kids', stock: 3, total: 3 }
             ]
         };
         let currentUser = null;
@@ -353,7 +353,9 @@
             const t = document.getElementById('toast');
             document.getElementById('toast-msg').innerText = msg;
             t.classList.remove('translate-x-full');
-            setTimeout(() => t.classList.add('translate-x-full'), 3000);
+            t.classList.add('-translate-x-6');
+            setTimeout(() => {t.classList.remove("-translate-x-6"); t.classList.add('translate-x-full');
+            }, 3000);
         }
 
         function handleLogin(role) {
